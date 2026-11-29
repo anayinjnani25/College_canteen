@@ -1,0 +1,84 @@
+/* Side-by-side tuning against the dark mockup (also applied to light for consistency). */
+
+/* Hero rhythm */
+.app-shell .page-wrap{padding-top:31px}
+.app-shell .eyebrow{font-size:9px;letter-spacing:2px;font-weight:600}
+.app-shell .welcome-row{padding-bottom:42px}
+.app-shell .welcome-row h1{font-weight:700;letter-spacing:-1.4px;line-height:1.04;margin:16px 0 12px}
+@media(max-width:700px){.app-shell .welcome-row h1{font-size:clamp(36px,10.6vw,48px)}}
+.app-shell .welcome-copy{font-size:12.5px;line-height:1.38;max-width:280px}
+html.dark .app-shell .welcome-copy{color:#d6d0c8}
+
+/* Pills, search, chips: filled glass with a faint edge */
+.app-shell .today-strip>.today-pill{font-weight:600;font-size:11px}
+.app-shell .strip-count,.app-shell .menu-hours{font-weight:500}
+.app-shell .category{font-weight:500;padding:0 16px}
+.app-shell .menu-tools{margin-top:4px}
+.app-shell .categories{padding:16px 0 4px}
+.app-shell .menu-section{padding-top:20px}
+.app-shell .section-heading{align-items:flex-end;margin-bottom:26px}
+.app-shell .section-heading h2{font-size:17px;font-weight:600;letter-spacing:-.3px;margin-bottom:4px}
+.app-shell .section-heading span{font-size:11.5px}
+.app-shell .text-link{margin-bottom:-4px}
+
+/* Campus chip: pin in dark mode, live dot in light mode */
+.campus-pin{display:none;width:16px;height:16px;border-radius:50%;background:#2c8a52;color:#0f1d14;place-items:center}
+html.dark .app-shell .campus-chip .live-dot{display:none}
+html.dark .campus-pin{display:grid}
+
+/* Food cards */
+.app-shell .food-info{padding:11px 13px 14px}
+.app-shell .food-name{font-weight:600;font-size:12.5px}
+.food-desc{margin-top:5px;font-size:9.5px}
+.app-shell .food-badge{left:12px;top:9px;height:25px;padding:0 10px 0 8px;font-size:9.5px;font-weight:600;gap:4px}
+.app-shell .image-price{right:7px;bottom:5px;height:25px;display:grid;place-items:center;padding:0 9px;font-size:11.5px;font-weight:700}
+
+/* ===== Dark mode: match the mockup ===== */
+html.dark .app-shell{
+  --g-fill:rgba(30,26,22,.78);--g-fill-strong:rgba(32,27,23,.8);
+  --g-border:rgba(255,255,255,.07);--g-edge:rgba(255,255,255,.07);
+  --g-shadow:0 6px 20px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);
+  --g-shadow-lg:0 12px 30px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.07);
+  --t-photo-tint:linear-gradient(180deg,rgba(6,5,4,.35) 0%,rgba(6,5,4,.15) 18%,rgba(8,7,5,.25) 30%,rgba(9,8,6,.75) 46%,#0b0a08 54%,#0b0a08 100%);
+  background:#0b0a08;
+}
+html.dark .app-shell:before{filter:blur(2px)}
+html.dark .app-shell:after{display:none}
+html.dark .app-shell .search-box{background:rgba(44,35,28,.72)}
+html.dark .app-shell .avatar{background:rgba(32,26,20,.85);box-shadow:0 0 0 4px rgba(255,255,255,.04),0 6px 20px rgba(0,0,0,.35)}
+html.dark .app-shell .category.active{background:#f4cfa2;color:#1a120a;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+html.dark .app-shell .food-card{background:#181411;border-color:rgba(255,255,255,.09);box-shadow:0 14px 34px rgba(0,0,0,.55);-webkit-backdrop-filter:none;backdrop-filter:none}
+html.dark .app-shell .food-image img{filter:brightness(.92) saturate(1.05)}
+html.dark .app-shell .image-price{background:rgba(22,18,14,.86);color:#fff;border-color:transparent}
+html.dark .app-shell .food-badge{background:#fae2c0;border-color:transparent}
+html.dark .app-shell .food-badge.veg{background:#e9f5df;color:#112607}
+html.dark .app-shell .bottom-nav{background:#181411;border-top:1px solid rgba(255,255,255,.08);box-shadow:0 -8px 26px rgba(0,0,0,.5);-webkit-backdrop-filter:none;backdrop-filter:none}
+html.dark .app-shell .nav-item.selected{color:#f3c578}
+html.dark .app-shell .text-link{color:#f6cd99}
+html.dark .app-shell .section-heading span,html.dark .app-shell .strip-count{color:#b9b2a9}
+
+/* Light mode mirrors the same surfaces */
+html:not(.dark) .app-shell .food-card{background:rgba(255,251,246,.82)}
+
+/* Round 2 alignment */
+.app-shell .eyebrow{letter-spacing:1.6px}
+.app-shell .welcome-row{padding-bottom:41px}
+.app-shell .welcome-row h1{margin-bottom:8px}
+.app-shell .campus-chip{font-size:9.8px}
+.app-shell .today-strip>.today-pill{font-size:10.5px}
+.app-shell .category{padding:0 14px}
+.app-shell .categories{padding-top:14px}
+.app-shell .menu-section{padding-top:13px}
+.app-shell .section-heading h2{margin-bottom:0}
+.app-shell .section-heading{margin-bottom:20px}
+html.dark .app-shell{--t-photo-tint:linear-gradient(180deg,rgba(6,5,4,.3) 0%,rgba(6,5,4,.05) 20%,rgba(8,7,5,.1) 34%,rgba(9,8,6,.7) 50%,#0b0a08 57%,#0b0a08 100%)}
+html.dark .app-shell:before{filter:blur(1px)}
+.app-shell .nav-item.selected svg.house-filled,.app-shell .nav-item.selected svg.house-filled path{stroke-width:1.6}
+.app-shell .nav-item.selected svg.house-filled path:last-child{stroke:none}
+html.dark .app-shell .house-filled path:last-child{fill:#181411}
+/* Light mode: softer, brighter backdrop and whiter glass like the light mockup */
+html:not(.dark) .app-shell{--g-fill:rgba(255,251,246,.6);--g-fill-strong:rgba(255,252,248,.72);
+  --t-photo-tint:linear-gradient(180deg,rgba(250,236,220,.5) 0%,rgba(248,233,216,.5) 30%,rgba(245,229,212,.66) 55%,rgba(243,227,210,.76) 100%)}
+html:not(.dark) .app-shell:before{filter:blur(3px)}
+html:not(.dark) .app-shell{--t-photo-tint:linear-gradient(180deg,rgba(250,236,220,.45) 0%,rgba(248,233,216,.4) 30%,rgba(245,229,212,.6) 55%,rgba(243,227,210,.74) 100%)}
+html:not(.dark) .app-shell:before{filter:blur(2px)}

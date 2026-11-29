@@ -1,3 +1,6 @@
+import crispyChicken from "@/assets/food-crispy-chicken.jpg";
+import paneerWrap from "@/assets/food-paneer-wrap.jpg";
+
 export type Category = "All" | "Popular" | "Mains" | "Snacks" | "Drinks";
 export type OrderStatus = "Received" | "Preparing" | "Ready" | "Picked up";
 
@@ -27,8 +30,8 @@ export type CanteenOrder = {
 };
 
 export const menu: MenuItem[] = [
-  { id: "crispy-chicken", name: "Crispy chicken stack", description: "Crunchy chicken, slaw, pickles & house sauce", price: 145, category: "Mains", image: "https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=900&q=85", badge: "Bestseller", popular: true, available: true },
-  { id: "paneer-wrap", name: "Paneer tikka wrap", description: "Smoky paneer, mint yogurt & crunchy greens", price: 115, category: "Mains", image: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=900&q=85", badge: "Veg pick", popular: true, vegetarian: true, available: true },
+  { id: "crispy-chicken", name: "Crispy chicken stack", description: "Crunchy chicken, slaw, pickles & sauce", price: 145, category: "Mains", image: crispyChicken, badge: "Bestseller", popular: true, available: true },
+  { id: "paneer-wrap", name: "Paneer tikka wrap", description: "Smoky paneer, mint yogurt & wrap", price: 115, category: "Mains", image: paneerWrap, badge: "Veg pick", popular: true, vegetarian: true, available: true },
   { id: "masala-fries", name: "Masala loaded fries", description: "Golden fries, campus masala & cool dip", price: 75, category: "Snacks", image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=900&q=85", popular: true, vegetarian: true, available: true },
   { id: "margherita-toast", name: "Cheesy pizza toast", description: "Toasted sourdough, tomato & melted cheese", price: 95, category: "Snacks", image: "https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=900&q=85", vegetarian: true, available: true },
   { id: "mango-smoothie", name: "Mango sunshine", description: "Chilled mango, yogurt & a little sunshine", price: 85, category: "Drinks", image: "https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=900&q=85", badge: "New", vegetarian: true, available: true },
