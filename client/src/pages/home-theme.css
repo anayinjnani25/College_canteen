@@ -1,0 +1,170 @@
+/* Canteen Club visual theme: matches the light and dark mockups.
+   Light is the default; html.dark switches every token below. */
+.app-shell{
+  --t-bg:#f3e3d2;--t-bg-2:#f7ece0;
+  --t-photo-tint:linear-gradient(180deg,rgba(247,232,214,.55) 0%,rgba(246,230,212,.62) 30%,rgba(243,227,210,.82) 50%,#f3e3d2 62%);
+  --t-ink:#0f3a2c;--t-text:#26332c;--t-muted:#6c6a62;
+  --t-accent-a:#c98a52;--t-accent-b:#ad5e28;--t-link:#0d4a38;
+  --t-glass:rgba(255,250,244,.72);--t-glass-strong:rgba(255,252,248,.9);--t-glass-border:rgba(255,255,255,.75);
+  --t-pill:rgba(248,236,222,.88);--t-pill-text:#1a2d25;
+  --t-active-bg:#0d4a38;--t-active-text:#fff;
+  --t-card:#fdf8f3;--t-card-text:#13261d;--t-card-muted:#6f6f68;--t-card-border:rgba(255,255,255,.95);
+  --t-card-shadow:0 14px 30px rgba(156,104,58,.16),0 0 0 1px rgba(236,206,170,.35);
+  --t-price-bg:#fff9ef;--t-price-text:#13261d;
+  --t-nav:#fbf3ea;--t-nav-muted:#a39f98;--t-nav-active:#0d4a38;
+  --t-shadow:0 6px 18px rgba(150,100,60,.12);
+  --t-surface:#fffaf4;--t-line:#eadccb;
+  background:var(--t-bg);color:var(--t-text);position:relative;isolation:isolate;padding-bottom:110px;
+}
+html.dark .app-shell{
+  --t-bg:#14100c;--t-bg-2:#1b1611;
+  --t-photo-tint:linear-gradient(180deg,rgba(12,10,7,.78) 0%,rgba(14,11,8,.72) 25%,rgba(16,12,9,.82) 45%,#14100c 60%);
+  --t-ink:#ffffff;--t-text:#f2ece4;--t-muted:#c9bfb2;
+  --t-accent-a:#f2c98c;--t-accent-b:#e3a85e;--t-link:#f3b062;
+  --t-glass:rgba(40,32,25,.62);--t-glass-strong:rgba(42,34,27,.82);--t-glass-border:rgba(255,236,210,.14);
+  --t-pill:rgba(36,29,23,.88);--t-pill-text:#f5efe6;
+  --t-active-bg:#f4d3a6;--t-active-text:#1d150e;
+  --t-card:#211a15;--t-card-text:#fbf6ef;--t-card-muted:#c3b8aa;--t-card-border:rgba(255,236,210,.13);
+  --t-card-shadow:0 14px 30px rgba(0,0,0,.45);
+  --t-price-bg:rgba(24,19,15,.86);--t-price-text:#fff;
+  --t-nav:#1c1712;--t-nav-muted:#bdb4a8;--t-nav-active:#f6a93b;
+  --t-shadow:0 6px 18px rgba(0,0,0,.35);
+  --t-surface:#211a15;--t-line:#3a3029;
+}
+/* Background photo, faded into the page colour */
+.app-shell:before{content:"";position:absolute;z-index:-1;inset:0 0 auto 0;height:min(1000px,125vw + 300px);
+  background:var(--t-photo-tint),url(../assets/canteen-bg.jpg) center top/cover no-repeat;}
+.app-shell:before{filter:blur(1.5px)}html.dark .app-shell:before{filter:blur(1.5px) saturate(.9)}
+@media(min-width:900px){.app-shell:before{height:900px;background:var(--t-photo-tint),url(../assets/canteen-bg.jpg) center 62%/cover no-repeat}}
+
+/* Header */
+.app-shell .topbar{position:relative;height:auto;border:0;background:none;backdrop-filter:none;padding:15px 17px 0;gap:12px;max-width:1160px;margin:0 auto}
+.brand-pill{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:22px;background:var(--t-glass);border:1px solid var(--t-glass-border);box-shadow:var(--t-shadow);backdrop-filter:blur(10px)}
+.app-shell .brand{font:700 16px Manrope,sans-serif;letter-spacing:-.5px;color:var(--t-ink);gap:0}
+html:not(.dark) .app-shell .brand{color:#0d4a38}
+.app-shell .brand-dot{font-weight:700;color:#e8783c}
+html.dark .app-shell .brand-dot{color:#f39a4a}
+.app-shell .brand-mark{width:29px;height:29px;border-radius:8px;background:#0d4a38;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+html.dark .app-shell .brand-mark{background:#1d1813;border:1px solid rgba(255,236,210,.25)}
+.app-shell .brand-mark i{width:8px;height:8px;background:#f0743a;border:0;right:2px;top:2px}
+.app-shell .campus-chip{margin-left:auto;margin-right:auto;padding:9px 14px;gap:9px;border-radius:999px;border:1px solid var(--t-glass-border);background:var(--t-glass-strong);box-shadow:var(--t-shadow);backdrop-filter:blur(10px);font-size:12px;font-weight:500;color:var(--t-pill-text)}
+.app-shell .campus-chip .live-dot{width:10px;height:10px;background:#1f8a4c;box-shadow:0 0 0 4px rgba(31,138,76,.16)}
+.app-shell .avatar{width:40px;height:40px;font-size:12px;font-weight:700;color:var(--t-ink);background:var(--t-glass-strong);box-shadow:0 0 0 4px var(--t-glass),var(--t-shadow);border:1px solid var(--t-glass-border)}
+html:not(.dark) .app-shell .avatar{background:#f6e6d4;color:#0d4a38}
+
+/* Hero */
+.app-shell .page-wrap{padding:44px 17px 20px}
+.app-shell .welcome-row{padding:0 0 30px;display:block}
+.app-shell .eyebrow{color:var(--t-pill-text);font-size:9px;letter-spacing:1.8px;gap:9px}
+.app-shell .eyebrow-line{width:19px;height:1.5px;background:#e8783c}
+.app-shell .eyebrow-dot{color:#e8783c}
+.app-shell h1{font:800 clamp(36px,9.4vw,64px)/1.08 Manrope,sans-serif;letter-spacing:-1.8px;color:var(--t-ink);margin:18px 0 14px}
+html:not(.dark) .app-shell .welcome-row h1{color:#0b3a2a}
+.app-shell h1 em{font-style:normal;background:linear-gradient(90deg,var(--t-accent-a),var(--t-accent-b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.app-shell .welcome-copy{font-size:13px;line-height:1.35;color:var(--t-muted);max-width:270px}
+html:not(.dark) .app-shell .welcome-copy{color:#4d4a42}
+
+/* Today strip */
+.app-shell .today-strip{border:0;padding:0 0 10px;gap:10px}
+.today-pill,.app-shell .menu-hours{display:flex;align-items:center;gap:8px;height:30px;padding:0 10px;border-radius:999px;background:var(--t-glass);border:1px solid var(--t-glass-border);backdrop-filter:blur(10px);box-shadow:var(--t-shadow)}
+.app-shell .today-strip>.today-pill{font-size:11px;font-weight:700;color:var(--t-pill-text);gap:7px}
+.today-pill svg{color:#0d4a38}
+html.dark .today-pill svg{color:#f2b15e}
+.app-shell .strip-count{font-size:10px;font-weight:500;color:var(--t-muted);margin:0;padding-left:8px;border-left:1px solid rgba(120,110,95,.35)}
+.app-shell .menu-hours{font-size:10px;color:var(--t-pill-text);padding:0 12px}
+html:not(.dark) .app-shell .menu-hours svg{display:none}
+
+/* Search + filter */
+.app-shell .menu-tools{gap:11px;margin-top:2px}
+.app-shell .search-box{max-width:none;height:40px;border-radius:14px;padding:0 9px 0 14px;gap:11px;background:var(--t-glass-strong);border:1px solid var(--t-glass-border);box-shadow:var(--t-shadow);backdrop-filter:blur(12px);color:var(--t-muted)}
+.app-shell .search-box input{font-size:12px;color:var(--t-text)}
+.app-shell .search-box input::placeholder{color:var(--t-muted)}
+.app-shell .search-box kbd{width:21px;height:21px;display:grid;place-items:center;padding:0;border-radius:6px;background:#fff;border:1px solid #e3dbd0;color:#5c5a54;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+html.dark .app-shell .search-box kbd{background:none;border:0;border-left:1px solid rgba(255,236,210,.18);border-radius:0;color:transparent;box-shadow:none;width:1px}
+.app-shell .filter-button{width:46px;height:40px;border-radius:14px;background:var(--t-glass-strong);border:1px solid var(--t-glass-border);box-shadow:var(--t-shadow);color:var(--t-ink);display:grid;place-items:center}
+html:not(.dark) .app-shell .filter-button{color:#0d4a38}
+html.dark .app-shell .filter-button{border-radius:50%;width:45px;height:40px}
+
+/* Category pills */
+.app-shell .categories{gap:9px;padding:16px 0 8px}
+.app-shell .category{height:30px;padding:0 15px;font-size:11px;font-weight:600;border-radius:999px;background:var(--t-pill);color:var(--t-pill-text);box-shadow:var(--t-shadow);border:1px solid var(--t-glass-border)}
+.app-shell .category.active{background:var(--t-active-bg);color:var(--t-active-text);border-color:transparent}
+html.dark .app-shell .category.active{box-shadow:0 0 0 2px rgba(244,211,166,.25)}
+
+/* Section heading */
+.app-shell .menu-section{padding-top:16px}
+.app-shell .section-heading{margin-bottom:12px}
+.app-shell .section-heading h2{font:700 16px Manrope,sans-serif;letter-spacing:-.3px;color:var(--t-ink);margin:0 0 6px}
+html:not(.dark) .app-shell .section-heading h2{color:#0b3a2a}
+.app-shell .section-heading span{font-size:11px;color:var(--t-muted)}
+.app-shell .text-link{font-size:11px;color:var(--t-link);gap:7px}
+
+/* Food cards */
+.app-shell .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:700px){.app-shell .menu-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(min-width:1000px){.app-shell .menu-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.app-shell .food-card{background:var(--t-card);border:1px solid var(--t-card-border);border-radius:16px;box-shadow:var(--t-card-shadow);overflow:hidden}
+.app-shell .food-card:hover{transform:translateY(-2px);border-color:var(--t-card-border)}
+.food-card-hit{display:block;width:100%;padding:0;text-align:left;cursor:pointer}
+.app-shell .food-image{display:block;height:auto;aspect-ratio:1.33}
+.app-shell .food-badge{display:inline-flex;align-items:center;gap:4px;left:8px;top:8px;padding:5px 9px 5px 7px;font-size:9px;font-weight:700;background:#fff7ea;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.app-shell .food-badge.hot{color:#d6531f}.app-shell .food-badge.hot svg{color:#e3561f;fill:#f07a38}
+.app-shell .food-badge.veg{color:#0d4a38;background:#f2f8ee}.app-shell .food-badge.veg svg{color:#1f6b3c;fill:#2e7d48}
+.app-shell .food-badge.fresh{color:#0d4a38}
+.app-shell .image-price{right:8px;bottom:8px;padding:6px 10px;border-radius:999px;font-size:11px;font-weight:800;background:var(--t-price-bg);color:var(--t-price-text);box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.in-plate{position:absolute;left:8px;bottom:8px;padding:4px 8px;border-radius:999px;background:#0d4a38;color:#fff;font-size:9px;font-weight:700}
+html.dark .in-plate{background:#f4d3a6;color:#1d150e}
+.app-shell .food-info{display:block;padding:12px 12px 13px}
+.app-shell .food-name{display:block;font:700 12.5px Manrope,sans-serif;letter-spacing:-.2px;color:var(--t-card-text)}
+.food-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:9.5px;line-height:1.4;color:var(--t-card-muted);margin-top:6px;min-height:27px}
+
+/* Banner, note, footer */
+.app-shell .active-order-banner{margin:0 0 18px;background:var(--t-glass-strong);border-color:var(--t-glass-border);color:var(--t-ink);backdrop-filter:blur(10px)}
+.app-shell .banner-icon{background:var(--t-pill)}
+.app-shell .lunch-note{background:var(--t-surface);color:var(--t-ink);border:1px solid var(--t-line)}
+.app-shell .lunch-note p{color:var(--t-muted)}
+.app-shell .footer-note{color:var(--t-muted)}
+.app-shell .footer-note button{color:var(--t-link)}
+
+/* Bottom nav */
+.app-shell .bottom-nav{background:var(--t-nav);border:0;border-radius:24px 24px 0 0;box-shadow:0 -8px 24px rgba(120,80,40,.1);gap:min(18vw,120px);padding:16px 15px max(18px,env(safe-area-inset-bottom))}
+html.dark .app-shell .bottom-nav{box-shadow:0 -1px 0 rgba(255,236,210,.1),0 -8px 24px rgba(0,0,0,.4)}
+.app-shell .nav-item{font-size:10px;gap:5px;color:var(--t-nav-muted)}
+.app-shell .nav-item svg{width:18px;height:18px}
+.app-shell .nav-item.selected{color:var(--t-nav-active);font-weight:700}
+.app-shell .nav-item.selected svg{fill:currentColor}
+.app-shell .nav-item.selected svg path:last-child{stroke:var(--t-nav)}
+.app-shell .cart-dock{bottom:92px}
+html.dark .app-shell .cart-dock{background:#f4d3a6;color:#1d150e}
+
+/* Dark mode for the other screens and dialogs */
+html.dark .app-shell .orders-page h1,html.dark .app-shell .profile-page h1,html.dark .app-shell .staff-title-row h1,html.dark .app-shell .queue-heading h2{color:var(--t-ink)}
+html.dark .app-shell :is(.no-order-card,.order-card,.history-card,.profile-card,.profile-name,.staff-entry,.staff-stats>div,.staff-order,.empty-state,.item-modal,.checkout-modal){background:var(--t-surface);border-color:var(--t-line);color:var(--t-text)}
+html.dark .app-shell :is(.no-order-card h2,.order-summary h2,.history-card strong,.profile-card strong,.staff-stats strong,.staff-order-student,.modal-content h2,.checkout-top h2,.empty-state strong,.checkout-item strong,.line-price,.checkout-total strong){color:var(--t-text)}
+html.dark .app-shell :is(.staff-entry,.staff-back,.order-status,.order-ticket strong,.staff-order-head strong,.profile-info,.verify-copy strong,.text-link){color:var(--t-link)}
+html.dark .app-shell :is(.profile-info,.verify-panel,.pickup-estimate,.staff-count,.order-status,.no-order-icon,.history-check,.quantity-control,.staff-lane){background:#2a211a;border-color:var(--t-line);color:var(--t-text)}
+html.dark .app-shell :is(.order-ticket){background:#1b1611;border-color:#6b5843}
+html.dark .app-shell :is(.item-custom input,.student-field input,.verify-form input){background:#1b1611;border-color:var(--t-line);color:var(--t-text)}
+html.dark .app-shell :is(.primary-button,.verify-form button){background:#f4d3a6;color:#1d150e}
+html.dark .app-shell :is(.modal-close){background:#2a211a;color:var(--t-text)}
+html.dark .app-shell :is(.order-head,.order-foot,.checkout-line,.checkout-total,.staff-order-items){border-color:var(--t-line)}
+html.dark .app-shell .modal-backdrop{background:rgba(5,4,3,.72)}
+html.dark .app-shell .toast{background:#f4d3a6;color:#1d150e}
+
+@media(max-width:700px){
+  .app-shell .topbar{padding:15px 11px 0;gap:8px}
+  .app-shell .page-wrap{padding:44px 17px 16px}
+  .app-shell .welcome-row h1{font-size:clamp(34px,9.6vw,44px);letter-spacing:-1.6px;margin:20px 0 14px}
+  .app-shell .categories{margin-right:-17px;padding-right:17px}
+}
+@media(max-width:380px){.brand-pill{padding-right:10px}.app-shell .brand{font-size:14px}.app-shell .campus-chip{font-size:11px;padding:8px 10px}}
+
+/* Fine-tuning against the mockups (mobile, 399px wide) */
+.app-shell{--t-photo-tint:linear-gradient(180deg,rgba(247,232,214,.5) 0%,rgba(246,230,212,.5) 28%,rgba(243,227,210,.72) 48%,#f3e3d2 64%)}
+html.dark .app-shell{--t-photo-tint:linear-gradient(180deg,rgba(12,10,7,.7) 0%,rgba(14,11,8,.62) 28%,rgba(16,12,9,.8) 48%,#14100c 62%)}
+@media(max-width:899px){.app-shell:before{background:var(--t-photo-tint),url(../assets/canteen-bg.jpg) center -40vw/100% auto no-repeat}}
+.app-shell .brand{font-size:15px}
+.app-shell .campus-chip{font-size:10.5px;padding:8px 12px}
+.app-shell .page-wrap{padding-top:34px}
+.app-shell .welcome-copy{max-width:290px}
+@media(max-width:700px){.app-shell .page-wrap{padding-top:34px}.app-shell .welcome-row h1{font-size:clamp(34px,10.2vw,46px)}}
