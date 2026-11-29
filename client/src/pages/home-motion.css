@@ -1,0 +1,87 @@
+/* Fluid layer, after Apple's "Designing Fluid Interfaces".
+   Loaded last. Motion that a user can grab or interrupt lives in framer-motion springs (Home.tsx, Sheet.tsx);
+   this file covers instant press feedback, materials, type details and accessibility fallbacks. */
+
+/* ---------- Response: feedback on pointer-down, no tap delay ---------- */
+.app-shell{-webkit-tap-highlight-color:transparent}
+.app-shell :is(button,a,label,input){touch-action:manipulation}
+.app-shell :is(button,.food-card,.search-box){transition:transform .32s cubic-bezier(.2,.8,.2,1),background-color .2s ease,border-color .2s ease,box-shadow .2s ease,color .2s ease}
+.app-shell :is(button:not(:disabled),.search-box):active{transform:scale(.96);transition-duration:.08s}
+.app-shell .food-card:has(.food-card-hit:active){transform:scale(.975);transition-duration:.08s}
+.app-shell :is(.primary-button,.active-order-banner,.staff-entry,.lunch-note):not(:disabled):active{transform:scale(.98)}
+.app-shell .food-card .food-card-hit,.app-shell .food-card .food-card-hit:active{transform:none}
+.app-shell :is(button,a,input):focus-visible{outline:2px solid var(--t-active-bg,#0d4a38);outline-offset:3px}
+.app-shell .search-box:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--t-active-bg,#0d4a38) 22%,transparent),var(--g-shadow)}
+.app-shell .search-box input::-webkit-search-cancel-button{display:none}
+@media(hover:hover){.app-shell .food-card:hover{transform:translateY(-3px)}}
+
+/* ---------- Shared-element pills (category + tab bar) ---------- */
+.app-shell .category{position:relative;isolation:isolate}
+.app-shell .category-label{display:inline-flex;align-items:center;gap:5px;position:relative}
+.app-shell .categories .category.active,html.dark .app-shell .categories .category.active{background:transparent;box-shadow:none}
+.app-shell .category-pill{position:absolute;inset:-1px;z-index:-1;border-radius:inherit;background:var(--t-active-bg);box-shadow:0 6px 18px rgba(13,74,56,.28),inset 0 1px 0 rgba(255,255,255,.25)}
+html.dark .app-shell .category-pill{background:#f4cfa2;box-shadow:0 4px 14px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.6)}
+
+.app-shell .nav-item{isolation:isolate;padding:6px 14px 4px;border-radius:16px}
+.app-shell .nav-pill{position:absolute;inset:-2px 0;z-index:-1;border-radius:16px;background:color-mix(in srgb,var(--t-nav-active) 11%,transparent)}
+html.dark .app-shell .nav-pill{background:rgba(246,169,59,.13)}
+
+/* ---------- Cart dock & toast: framer owns transform, so center without it ---------- */
+.app-shell .cart-dock{left:0;right:0;margin-inline:auto;transform:none;will-change:transform}
+.app-shell .cart-count{display:inline-grid;place-items:center}
+.app-shell .toast{animation:none;will-change:transform,opacity}
+.app-shell .toast.lifted{bottom:162px}
+/* The dock is the primary action: a heavier material than the content it floats over */
+.app-shell .cart-dock{background:rgba(13,74,56,.93)}
+html.dark .app-shell .cart-dock{background:rgba(244,211,166,.95)}
+.app-shell .in-plate{will-change:transform}
+
+/* ---------- Sheets & cards: materials, dim-to-focus ---------- */
+.app-shell .modal-backdrop,html.dark .app-shell .modal-backdrop{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.app-shell .sheet-scrim{position:absolute;inset:0;background:rgba(40,28,18,.28);-webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%)}
+html.dark .app-shell .sheet-scrim{background:rgba(5,4,3,.55)}
+.app-shell :is(.item-modal,.checkout-modal){animation:none;outline:none;overscroll-behavior:contain;will-change:transform}
+
+/* Phones: a bottom sheet that rises from the edge it will be dismissed to */
+.app-shell .modal-backdrop.is-sheet{align-items:flex-end;padding:0}
+.app-shell .is-sheet :is(.item-modal,.checkout-modal){width:100%;max-height:92vh;border-radius:26px 26px 0 0;border-bottom:0;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.app-shell .is-sheet .checkout-modal{padding-top:30px}
+.app-shell .is-sheet [data-sheet-grab]{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.app-shell .is-sheet [data-sheet-grab]:active{cursor:grabbing}
+.app-shell .sheet-grabber{position:absolute;z-index:3;top:0;left:0;right:0;height:26px;display:grid;place-items:center}
+.app-shell .sheet-grabber span{width:38px;height:5px;border-radius:3px;background:rgba(255,255,255,.85);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.app-shell .is-sheet .checkout-modal .sheet-grabber span{background:rgba(60,45,30,.25);box-shadow:none}
+html.dark .app-shell .is-sheet .checkout-modal .sheet-grabber span{background:rgba(255,240,220,.3)}
+.app-shell .is-sheet .item-modal>img{pointer-events:auto}
+.app-shell .is-sheet .item-modal .modal-close{top:18px}
+
+/* Labels: keep "optional" on the same line as its question */
+.app-shell .item-custom label>span{display:flex;align-items:baseline;gap:6px}
+
+/* ---------- Order progress: the live step glows from where it is ---------- */
+.app-shell .progress-dot{position:relative}
+.app-shell .progress-glow{position:absolute;inset:-5px;border-radius:50%;box-shadow:0 0 0 3px color-mix(in srgb,var(--t-active-bg,#0d4a38) 22%,transparent);pointer-events:none}
+
+/* ---------- Typography: tracking scales with size; numbers line up ---------- */
+.app-shell h1,.app-shell .welcome-row h1{letter-spacing:-.034em;line-height:1.04;font-optical-sizing:auto}
+.app-shell :is(.section-heading h2,.modal-content h2,.checkout-top h2,.order-summary h2,.no-order-card h2){letter-spacing:-.018em}
+.app-shell :is(.welcome-copy,.food-desc,.modal-content p){letter-spacing:0}
+.app-shell .eyebrow{letter-spacing:.16em}
+.app-shell :is(.image-price,.cart-total,.cart-count,.line-price,.checkout-total strong,.est-time,.order-ticket strong,.staff-count strong,.staff-stats strong,.lane-number,.verify-form input,.history-card>span,.primary-button.wide span,.strip-count){font-variant-numeric:tabular-nums}
+.app-shell .order-ticket strong,.app-shell .verify-form input{letter-spacing:.08em}
+
+/* ---------- Accessibility: gentler equivalents, not nothing ---------- */
+@media(prefers-reduced-motion:reduce){
+  .app-shell :is(button,.search-box,.food-card):active,.app-shell .food-card:has(.food-card-hit:active){transform:none}
+  .app-shell .food-card:hover{transform:none}
+}
+@media(prefers-reduced-transparency:reduce){
+  .app-shell :is(.brand-pill,.campus-chip,.avatar,.today-pill,.menu-hours,.search-box,.filter-button,.category,.active-order-banner,.lunch-note,.no-order-card,.order-card,.history-card,.profile-card,.profile-info,.staff-entry,.verify-panel,.staff-lane,.food-card,.bottom-nav,.item-modal,.checkout-modal,.toast,.cart-dock){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  html:not(.dark) .app-shell :is(.brand-pill,.campus-chip,.avatar,.today-pill,.menu-hours,.search-box,.filter-button,.category:not(.active),.active-order-banner,.lunch-note,.no-order-card,.order-card,.history-card,.profile-card,.profile-info,.staff-entry,.verify-panel,.staff-lane,.food-card,.bottom-nav,.item-modal,.checkout-modal){background:#fbf5ee!important}
+  html.dark .app-shell :is(.brand-pill,.campus-chip,.avatar,.today-pill,.menu-hours,.search-box,.filter-button,.category:not(.active),.active-order-banner,.lunch-note,.no-order-card,.order-card,.history-card,.profile-card,.profile-info,.staff-entry,.verify-panel,.staff-lane,.food-card,.bottom-nav,.item-modal,.checkout-modal){background:#1d1814!important}
+  .app-shell .sheet-scrim{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(20,14,8,.55)}
+}
+@media(prefers-contrast:more){
+  .app-shell :is(.search-box,.filter-button,.category:not(.active),.food-card,.order-card,.item-modal,.checkout-modal,.bottom-nav,.today-pill,.menu-hours){border:1px solid currentColor!important}
+  .app-shell :is(.food-desc,.welcome-copy,.section-heading span){opacity:1;color:inherit}
+}
