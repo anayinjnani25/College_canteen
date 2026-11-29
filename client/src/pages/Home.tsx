@@ -6,6 +6,7 @@ import type { MenuItem } from "@/lib/canteen-data";
 import { useTheme } from "@/contexts/ThemeContext";
 import "./home.css";
 import "./home-theme.css";
+import "./home-glass.css";
 
 type View = "menu" | "orders" | "profile";
 const steps: OrderStatus[] = ["Received", "Preparing", "Ready", "Picked up"];

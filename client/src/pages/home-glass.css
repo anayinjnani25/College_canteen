@@ -1,0 +1,71 @@
+/* Apple-style glass: frosted translucent surfaces over a fixed campus photo.
+   Visual layer only; layout comes from home.css / home-theme.css. */
+.app-shell{
+  --g-fill:rgba(255,255,255,.42);--g-fill-strong:rgba(255,255,255,.58);--g-fill-soft:rgba(255,255,255,.28);
+  --g-border:rgba(255,255,255,.62);--g-edge:rgba(255,255,255,.85);
+  --g-blur:saturate(180%) blur(22px);
+  --g-shadow:0 8px 32px rgba(120,78,40,.14),inset 0 1px 0 var(--g-edge),inset 0 -1px 0 rgba(255,255,255,.18);
+  --g-shadow-lg:0 18px 44px rgba(120,78,40,.2),inset 0 1px 0 var(--g-edge),inset 0 -1px 0 rgba(255,255,255,.2);
+  --t-photo-tint:linear-gradient(180deg,rgba(247,232,214,.42) 0%,rgba(246,230,212,.45) 35%,rgba(243,227,210,.62) 60%,rgba(243,227,210,.7) 100%);
+}
+html.dark .app-shell{
+  --g-fill:rgba(36,30,24,.42);--g-fill-strong:rgba(40,33,26,.56);--g-fill-soft:rgba(255,255,255,.06);
+  --g-border:rgba(255,255,255,.14);--g-edge:rgba(255,255,255,.16);
+  --g-shadow:0 8px 32px rgba(0,0,0,.42),inset 0 1px 0 var(--g-edge),inset 0 -1px 0 rgba(255,255,255,.04);
+  --g-shadow-lg:0 18px 48px rgba(0,0,0,.55),inset 0 1px 0 var(--g-edge),inset 0 -1px 0 rgba(255,255,255,.05);
+  --t-photo-tint:linear-gradient(180deg,rgba(8,6,4,.18) 0%,rgba(8,6,4,.12) 30%,rgba(10,8,6,.45) 55%,rgba(10,8,6,.62) 100%);
+}
+/* Photo stays put behind the glass while content scrolls */
+.app-shell:before{position:fixed;inset:0;height:auto;filter:none}
+html.dark .app-shell:before{filter:none;background:var(--t-photo-tint),url(../assets/canteen-bg-night.jpg) center -40vw/100% auto no-repeat,#0c0a07}
+@media(min-width:900px){html.dark .app-shell:before{background:var(--t-photo-tint),url(../assets/canteen-bg-night.jpg) center 62%/cover no-repeat,#0c0a07}}
+@media(max-width:899px){.app-shell:before{background:var(--t-photo-tint),url(../assets/canteen-bg.jpg) center -40vw/100% auto no-repeat,#efdcc7}}
+
+/* Shared glass recipe */
+.app-shell :is(.brand-pill,.campus-chip,.avatar,.today-pill,.menu-hours,.search-box,.filter-button,.category:not(.active),.active-order-banner,.lunch-note,.no-order-card,.order-card,.history-card,.profile-card,.profile-name,.profile-info,.staff-entry,.staff-stats>div,.verify-panel,.staff-lane,.staff-count,.empty-state){
+  background:var(--g-fill);border:1px solid var(--g-border);box-shadow:var(--g-shadow);
+  -webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);
+}
+.app-shell :is(.search-box,.campus-chip,.avatar){background:var(--g-fill-strong)}
+.app-shell .avatar{box-shadow:0 0 0 4px var(--g-fill-soft),var(--g-shadow)}
+.app-shell .category.active{box-shadow:0 6px 18px rgba(13,74,56,.28),inset 0 1px 0 rgba(255,255,255,.25)}
+html.dark .app-shell .category.active{box-shadow:0 6px 18px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.6)}
+.app-shell .search-box kbd{background:var(--g-fill-strong);border-color:var(--g-border)}
+
+/* Cards: frosted body, photo on top */
+.app-shell .food-card{background:var(--g-fill);border:1px solid var(--g-border);box-shadow:var(--g-shadow-lg);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur)}
+.app-shell .food-card:hover{border-color:var(--g-edge)}
+.app-shell :is(.food-badge,.image-price,.in-plate){-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border:1px solid rgba(255,255,255,.55)}
+.app-shell .food-badge{background:rgba(255,250,242,.72)}
+.app-shell .food-badge.veg{background:rgba(242,248,238,.74)}
+.app-shell .image-price{background:rgba(255,250,242,.7)}
+html.dark .app-shell .image-price{background:rgba(20,16,12,.5);border-color:rgba(255,255,255,.16)}
+
+/* Bars and floating controls */
+.app-shell .bottom-nav{background:var(--g-fill-strong);border-top:1px solid var(--g-border);box-shadow:0 -10px 30px rgba(120,78,40,.12),inset 0 1px 0 var(--g-edge);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur)}
+html.dark .app-shell .bottom-nav{box-shadow:0 -10px 30px rgba(0,0,0,.45),inset 0 1px 0 var(--g-edge)}
+.app-shell .cart-dock{background:rgba(13,74,56,.78);border:1px solid rgba(255,255,255,.22);box-shadow:0 14px 34px rgba(13,50,38,.3),inset 0 1px 0 rgba(255,255,255,.25);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur)}
+html.dark .app-shell .cart-dock{background:rgba(244,211,166,.82);border-color:rgba(255,255,255,.4)}
+.app-shell .toast{background:rgba(30,40,34,.72);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur)}
+
+/* Dialogs */
+.app-shell .modal-backdrop{background:rgba(40,28,18,.28);-webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%)}
+html.dark .app-shell .modal-backdrop{background:rgba(0,0,0,.45)}
+.app-shell :is(.item-modal,.checkout-modal){background:rgba(255,252,248,.72);border:1px solid var(--g-border);box-shadow:var(--g-shadow-lg);-webkit-backdrop-filter:saturate(180%) blur(30px);backdrop-filter:saturate(180%) blur(30px)}
+html.dark .app-shell :is(.item-modal,.checkout-modal){background:rgba(32,26,21,.72)}
+.app-shell :is(.item-custom input,.student-field input,.verify-form input){background:var(--g-fill-strong);border-color:var(--g-border)}
+.app-shell .modal-close{background:var(--g-fill-strong);border:1px solid var(--g-border);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur)}
+.app-shell :is(.staff-order){background:var(--g-fill-strong);border-color:var(--g-border)}
+
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .app-shell{--g-fill:rgba(255,250,244,.9);--g-fill-strong:rgba(255,252,248,.95)}
+  html.dark .app-shell{--g-fill:rgba(36,30,24,.92);--g-fill-strong:rgba(40,33,26,.95)}
+}
+/* Tall phones: the sharp photo fades into a blurred copy that fills the rest of the screen */
+@media(max-width:899px){
+  .app-shell:before{-webkit-mask-image:linear-gradient(180deg,#000 calc(160vw - 140px),transparent calc(160vw - 10px));mask-image:linear-gradient(180deg,#000 calc(160vw - 140px),transparent calc(160vw - 10px))}
+  .app-shell:after{content:"";position:fixed;inset:-40px;z-index:-2;background:var(--t-photo-tint),url(../assets/canteen-bg.jpg) center 70%/cover no-repeat;filter:blur(26px)}
+  html.dark .app-shell:after{background:var(--t-photo-tint),url(../assets/canteen-bg-night.jpg) center 55%/cover no-repeat,#0c0a07}
+}
+html.dark .app-shell .food-badge{background:rgba(255,247,234,.86)}
+html.dark .app-shell .food-badge.veg{background:rgba(242,248,238,.88)}
