@@ -1,0 +1,12 @@
+{
+  "name": "Canteen Club — Lunch, without the line",
+  "short_name": "Canteen Club",
+  "description": "Order ahead from your school canteen and pick up when lunch is ready.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf8f4",
+  "theme_color": "#faf8f4",
+  "icons": [
+    { "src": "/canteen-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
