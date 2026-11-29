@@ -2,7 +2,7 @@
 
 Mobile-first college canteen ordering app: students browse the menu, place a demo order and get a pickup code; staff run a live queue and verify codes at handoff.
 
-Built with React, Vite, Tailwind and Supabase. Deployed as a static site on Vercel.
+Built with React, Vite, Tailwind and Supabase. Deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
 
 ## Setup
 
