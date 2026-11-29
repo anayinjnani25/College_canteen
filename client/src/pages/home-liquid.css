@@ -1,0 +1,122 @@
+/* Liquid Glass. Loaded last.
+   Apple's Liquid Glass is a clear, light-bending material rather than frosted plastic:
+   - the backdrop stays sharp and is *refracted* at the edges (SVG lens, Chromium only),
+   - a light boost (saturation/brightness) instead of a heavy blur,
+   - thin bright rims and a specular sheen where light catches the curved edge,
+   - a soft shadow underneath for depth.
+   Other browsers get the same rims and sheen over a light blur. */
+
+.app-shell{
+  --lg-tint:rgba(255,250,243,.14);
+  --lg-tint-panel:rgba(255,250,243,.36);
+  --lg-tint-sheet:rgba(255,251,246,.6);
+  --lg-sheen:linear-gradient(135deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.14) 26%,rgba(255,255,255,0) 48%,rgba(255,255,255,0) 70%,rgba(255,255,255,.2) 100%);
+  --lg-rim:inset 1.5px 1.5px 0 -.5px rgba(255,255,255,.95),inset -1px -1px 0 -.25px rgba(255,255,255,.45),inset 0 0 0 .5px rgba(255,255,255,.55),inset 0 10px 16px -12px rgba(255,255,255,.75),inset 0 -10px 18px -14px rgba(255,255,255,.5);
+  --lg-depth:0 10px 26px rgba(80,46,16,.16),0 1px 3px rgba(80,46,16,.14);
+  --lg-edge:rgba(255,255,255,.28);
+  --lg-frost:blur(2px) saturate(140%) brightness(1.05);
+  --lg-frost-panel:blur(5px) saturate(140%) brightness(1.04);
+  --lg-frost-sheet:blur(14px) saturate(180%) brightness(1.05);
+}
+html.dark .app-shell{
+  --lg-tint:rgba(26,20,15,.2);
+  --lg-tint-panel:rgba(24,19,14,.42);
+  --lg-tint-sheet:rgba(28,22,17,.66);
+  --lg-sheen:linear-gradient(135deg,rgba(255,240,220,.2) 0%,rgba(255,240,220,.05) 26%,rgba(255,255,255,0) 48%,rgba(255,255,255,0) 70%,rgba(255,240,220,.1) 100%);
+  --lg-rim:inset 1.5px 1.5px 0 -.5px rgba(255,236,210,.5),inset -1px -1px 0 -.25px rgba(255,236,210,.16),inset 0 0 0 .5px rgba(255,236,210,.14),inset 0 10px 16px -12px rgba(255,236,210,.22),inset 0 -10px 18px -14px rgba(255,236,210,.12);
+  --lg-depth:0 12px 30px rgba(0,0,0,.5),0 1px 3px rgba(0,0,0,.4);
+  --lg-edge:rgba(255,236,210,.1);
+  --lg-frost:blur(2px) saturate(160%) brightness(1.08);
+  --lg-frost-panel:blur(5px) saturate(150%) brightness(1.02);
+  --lg-frost-sheet:blur(14px) saturate(150%);
+}
+
+/* ---------- Background: keep the photo sharp so the lamps stay pin-points ---------- */
+html .app-shell:before,html.dark .app-shell:before{filter:none}
+/* Lighter milk over the day photo: the glass, not a haze, does the separating now */
+html:not(.dark) .app-shell{--t-photo-tint:linear-gradient(180deg,rgba(247,232,214,.16) 0%,rgba(246,230,212,.2) 35%,rgba(243,227,210,.48) 60%,rgba(243,227,210,.62) 100%)}
+@media(max-width:899px){html .app-shell:after{filter:blur(8px)}}
+
+/* ---------- Small controls: clear lens ---------- */
+html .app-shell :is(.brand-pill,.campus-chip,.avatar,.today-pill,.menu-hours,.search-box,.filter-button,.category:not(.active),.modal-close,.food-badge,.image-price,.toast,.bottom-nav){
+  background:var(--lg-sheen),var(--lg-tint);
+  border:1px solid var(--lg-edge);
+  box-shadow:var(--lg-rim),var(--lg-depth);
+  -webkit-backdrop-filter:var(--lg-frost);backdrop-filter:var(--lg-frost);
+}
+html .app-shell .search-box{background:var(--lg-sheen),rgba(255,250,243,.26)}
+html.dark .app-shell .search-box{background:var(--lg-sheen),rgba(26,20,15,.34)}
+html .app-shell .avatar{box-shadow:var(--lg-rim),var(--lg-depth)}
+html .app-shell .search-box kbd{background:rgba(255,255,255,.3);border-color:var(--lg-edge)}
+html.dark .app-shell .search-box kbd{background:rgba(255,236,210,.08)}
+/* Badges sit on photos: a touch more tint so the label reads */
+html .app-shell :is(.food-badge,.image-price){background:var(--lg-sheen),rgba(255,250,243,.8);-webkit-backdrop-filter:blur(3px) saturate(110%);backdrop-filter:blur(3px) saturate(110%)}
+html .app-shell .in-plate{background:linear-gradient(135deg,rgba(255,255,255,.3),rgba(255,255,255,0) 50%),rgba(13,74,56,.88);border:1px solid rgba(255,255,255,.25);box-shadow:inset 1px 1px 0 rgba(255,255,255,.5),0 4px 12px rgba(0,0,0,.2);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+html.dark .app-shell .in-plate{background:linear-gradient(135deg,rgba(255,255,255,.45),rgba(255,255,255,0) 50%),rgba(244,211,166,.92)}
+html .app-shell .food-badge.veg{background:var(--lg-sheen),rgba(240,248,236,.82)}
+html.dark .app-shell :is(.image-price){background:var(--lg-sheen),rgba(20,15,11,.6)}
+html.dark .app-shell .food-badge{background:var(--lg-sheen),rgba(255,247,234,.7)}
+
+/* ---------- Panels and cards: thin refracting edge, calmer middle for reading ---------- */
+html .app-shell :is(.active-order-banner,.lunch-note,.no-order-card,.order-card,.history-card,.profile-card,.profile-name,.profile-info,.staff-entry,.staff-stats>div,.verify-panel,.staff-lane,.staff-count,.empty-state,.food-card){
+  background:var(--lg-sheen),var(--lg-tint-panel);
+  border:1px solid var(--lg-edge);
+  box-shadow:var(--lg-rim),var(--lg-depth);
+  -webkit-backdrop-filter:var(--lg-frost-panel);backdrop-filter:var(--lg-frost-panel);
+}
+html .app-shell :is(.item-modal,.checkout-modal){
+  background:var(--lg-sheen),var(--lg-tint-sheet);
+  border:1px solid var(--lg-edge);
+  box-shadow:var(--lg-rim),0 24px 60px rgba(40,22,8,.28);
+  -webkit-backdrop-filter:var(--lg-frost-sheet);backdrop-filter:var(--lg-frost-sheet);
+}
+html.dark .app-shell :is(.item-modal,.checkout-modal){box-shadow:var(--lg-rim),0 24px 60px rgba(0,0,0,.6)}
+/* The scrim dims instead of smearing the page */
+html .app-shell .sheet-scrim{-webkit-backdrop-filter:blur(3px) saturate(120%);backdrop-filter:blur(3px) saturate(120%)}
+
+/* ---------- Tinted glass: the active chip, the cart dock, the tab bubble ---------- */
+html .app-shell .category-pill{
+  background:linear-gradient(135deg,rgba(255,255,255,.32),rgba(255,255,255,0) 50%,rgba(255,255,255,.12)),rgba(13,74,56,.86);
+  box-shadow:inset 1.5px 1.5px 0 -.5px rgba(255,255,255,.7),inset -1px -1px 0 rgba(255,255,255,.2),0 6px 16px rgba(13,74,56,.3);
+}
+html.dark .app-shell .category-pill{background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,0) 50%,rgba(255,255,255,.2)),rgba(244,207,162,.9)}
+html .app-shell .cart-dock{
+  background:linear-gradient(135deg,rgba(255,255,255,.3),rgba(255,255,255,0) 45%,rgba(255,255,255,.1)),rgba(13,74,56,.86);
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:inset 1.5px 1.5px 0 -.5px rgba(255,255,255,.65),inset -1px -1px 0 rgba(255,255,255,.18),0 14px 32px rgba(13,50,38,.32);
+  -webkit-backdrop-filter:var(--lg-frost);backdrop-filter:var(--lg-frost);
+}
+html.dark .app-shell .cart-dock{background:linear-gradient(135deg,rgba(255,255,255,.5),rgba(255,255,255,0) 45%,rgba(255,255,255,.2)),rgba(244,211,166,.9)}
+html .app-shell .nav-pill{background:var(--lg-sheen),rgba(255,255,255,.3);box-shadow:var(--lg-rim)}
+html.dark .app-shell .nav-pill{background:var(--lg-sheen),rgba(246,169,59,.14)}
+html .app-shell .toast{background:var(--lg-sheen),rgba(26,34,29,.6);color:#fff}
+html.dark .app-shell .toast{background:var(--lg-sheen),rgba(244,211,166,.82);color:#1d150e}
+
+/* ---------- Tab bar: a floating glass capsule, content scrolls underneath ---------- */
+html .app-shell .bottom-nav{
+  left:12px;right:12px;bottom:max(10px,env(safe-area-inset-bottom));
+  max-width:420px;margin-inline:auto;border-radius:32px;
+  padding:7px 10px;gap:0;justify-content:space-around;
+}
+html .app-shell .cart-dock{bottom:94px}
+
+/* ---------- Refraction lens (Chromium). Displace first, then a whisper of blur ---------- */
+html.lg-lens .app-shell :is(.brand-pill,.campus-chip,.avatar,.today-pill,.menu-hours,.search-box,.filter-button,.category:not(.active),.modal-close,.toast,.bottom-nav,.cart-dock){
+  -webkit-backdrop-filter:url(#lg-lens-pill) blur(1px) saturate(140%) brightness(1.05);
+  backdrop-filter:url(#lg-lens-pill) blur(1px) saturate(140%) brightness(1.05);
+}
+html.lg-lens .app-shell :is(.active-order-banner,.lunch-note,.no-order-card,.order-card,.history-card,.profile-card,.profile-name,.profile-info,.staff-entry,.staff-stats>div,.verify-panel,.staff-lane,.staff-count,.empty-state,.food-card){
+  -webkit-backdrop-filter:url(#lg-lens-panel) blur(4px) saturate(140%) brightness(1.04);
+  backdrop-filter:url(#lg-lens-panel) blur(4px) saturate(140%) brightness(1.04);
+}
+
+/* ---------- Accessibility ---------- */
+@media(prefers-reduced-transparency:reduce){
+  html .app-shell{--lg-tint:rgba(251,245,238,.97);--lg-tint-panel:rgba(251,245,238,.97);--lg-tint-sheet:#fbf5ee}
+  html.dark .app-shell{--lg-tint:rgba(29,24,20,.97);--lg-tint-panel:rgba(29,24,20,.97);--lg-tint-sheet:#1d1814}
+  html.lg-lens .app-shell *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
+@media(prefers-contrast:more){
+  html .app-shell{--lg-tint:rgba(255,250,243,.85);--lg-tint-panel:rgba(255,250,243,.92);--lg-edge:rgba(60,40,20,.6)}
+  html.dark .app-shell{--lg-tint:rgba(20,16,12,.88);--lg-tint-panel:rgba(20,16,12,.92);--lg-edge:rgba(255,236,210,.6)}
+}

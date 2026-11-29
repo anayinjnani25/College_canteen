@@ -6,12 +6,14 @@ import { useOrders } from "@/lib/orders";
 import type { MenuItem } from "@/lib/canteen-data";
 import { useTheme } from "@/contexts/ThemeContext";
 import { Sheet } from "@/components/Sheet";
+import { LiquidGlassDefs } from "@/components/LiquidGlass";
 import { haptic, settle, snap } from "@/lib/fluid";
 import "./home.css";
 import "./home-theme.css";
 import "./home-glass.css";
 import "./home-polish.css";
 import "./home-motion.css";
+import "./home-liquid.css";
 
 type View = "menu" | "orders" | "profile";
 const viewOrder: View[] = ["menu", "orders", "profile"];
@@ -79,7 +81,7 @@ export default function Home() {
   };
   const verifyCode = () => { const found = orders.find(o => o.code === pickupCode.trim() && o.status === "Ready"); setVerified(found || null); if (!found) setToast("No ready order matches that code"); };
 
-  return <MotionConfig reducedMotion="user"><div className="app-shell">
+  return <MotionConfig reducedMotion="user"><div className="app-shell"><LiquidGlassDefs/>
     <header className="topbar"><a className="brand" href="#top" onClick={() => { setStaff(false); go("menu"); }}><span className="brand-pill"><span className="brand-mark"><Utensils size={18}/><i/></span><span>canteen<span className="brand-dot">club</span></span></span></a><div className="campus-chip"><span className="live-dot"/><span className="campus-pin"><MapPin size={11} strokeWidth={2.6}/></span> Northwood High <ChevronDown size={16}/></div><button className="avatar" aria-label="Open profile" onClick={() => {setStaff(false);go("profile");}}>AM</button></header>
     <main id="top" className="page-wrap">
       {staff ? <StaffView online={online} orders={orders} updateStatus={updateStatus} pickupCode={pickupCode} setPickupCode={setPickupCode} verified={verified} verifyCode={verifyCode} markPicked={id => { updateStatus(id,"Picked up"); setVerified(null); setPickupCode(""); setToast("Pickup verified. Have a great break!"); }} onExit={() => setStaff(false)} /> : <>
