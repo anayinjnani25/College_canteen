@@ -3,9 +3,12 @@
 Prototype only, on branch `feature/threeui-food-carousel-test`. Do not merge into `main`.
 
 Replaces the "Made for your break" food grid (category **All**, empty search) with the
-ThreeUI CharacterCarousel **wave** variant, showing 9 mock food cards. Every other
-category, search results and the rest of the page use the original food cards, which
-are untouched.
+ThreeUI CharacterCarousel wave variant, showing the real menu items. Selecting a card
+opens the usual item sheet with "Add to plate". It starts horizontal on laptops and
+vertical on phones and keeps the upstream idle twist between the two; any interaction
+eases back to the starting layout. On phones, dragging up/down browses every card.
+Sideways trackpad swipes move the cards; a normal vertical wheel keeps scrolling the page.
+Cards are wider than upstream (and photos square) so food doesn't look squished.
 
 ## What changed from the exact ThreeUI source
 

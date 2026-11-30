@@ -64,8 +64,9 @@
       position: absolute;
       top: 50%;
       left: 50%;
-      width: clamp(122px, 10.45vw, 164px);
-      aspect-ratio: 0.69;
+      /* [canteen] wider cards than upstream (122-164px, 0.69) so food photos breathe */
+      width: clamp(140px, 12.5vw, 196px);
+      aspect-ratio: 0.8;
       padding: clamp(8px, 0.78vw, 12px);
       border: 0;
       border-radius: clamp(10px, 1.05vw, 16px);
@@ -100,6 +101,7 @@
     }
 
     .portrait {
+      display: block;
       position: relative;
       width: 100%;
       aspect-ratio: 1;
@@ -212,7 +214,7 @@
       }
 
       .card {
-        width: clamp(112px, 31vw, 138px);
+        width: clamp(132px, 40vw, 176px);
       }
     }
 
@@ -307,7 +309,16 @@
         state.lastInput = performance.now();
       }
 
+      // [canteen] Layout the user expects for this width. Any interaction eases back
+      // to it, so the idle twist never leaves the controls pointing the wrong way.
+      const defaultOrientation = () => (window.innerWidth < 680 ? 1 : 0);
+      function settleOrientation() {
+        state.targetOrientation = defaultOrientation();
+      }
+
       function setPointer(event) {
+        if (event.pointerType !== "mouse") return;
+        settleOrientation();
         const rect = stage.getBoundingClientRect();
         const nx = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width - 0.5) * 2));
         const ny = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height - 0.5) * 2));
@@ -344,6 +355,40 @@
         card.addEventListener("focus", () => select(index));
       });
 
+      // [canteen] Touch: drag along the wave (up/down when vertical, sideways when
+      // horizontal) to move through all the cards, then snap to the nearest one.
+      const drag = { on: false, x: 0, y: 0, phase: 0 };
+      stage.addEventListener("pointerdown", (event) => {
+        if (event.pointerType === "mouse") return;
+        settleOrientation();
+        drag.on = true;
+        drag.x = event.clientX;
+        drag.y = event.clientY;
+        drag.phase = state.basePhase;
+        state.active = false;
+        state.lastInput = performance.now();
+      });
+      stage.addEventListener("pointermove", (event) => {
+        if (!drag.on || event.pointerType === "mouse") return;
+        const vertical = state.targetOrientation > 0.5;
+        const travel = vertical ? event.clientY - drag.y : event.clientX - drag.x;
+        const spacing = vertical
+          ? Math.min(136, Math.max(99, window.innerHeight * 0.148))
+          : Math.min(185, Math.max(122, window.innerWidth * 0.118));
+        state.basePhase = drag.phase - travel / spacing;
+        state.targetPhase = state.basePhase;
+        state.lastInput = performance.now();
+      });
+      function endDrag() {
+        if (!drag.on) return;
+        drag.on = false;
+        state.basePhase = Math.round(state.basePhase);
+        state.targetPhase = state.basePhase;
+        state.lastInput = performance.now();
+      }
+      stage.addEventListener("pointerup", endDrag);
+      stage.addEventListener("pointercancel", endDrag);
+
       stage.addEventListener("pointermove", setPointer);
       stage.addEventListener("pointerdown", setPointer);
       stage.addEventListener("pointerleave", () => {
@@ -359,7 +404,8 @@
       // wheel is left alone so the page keeps scrolling.
       let wheelTravel = 0;
       stage.addEventListener("wheel", (event) => {
-        if (state.targetOrientation > 0.5 || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+        if (defaultOrientation() > 0.5 || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+        settleOrientation();
         event.preventDefault();
         wheelTravel += event.deltaX;
         if (Math.abs(wheelTravel) < 60) return;
@@ -373,6 +419,7 @@
       window.addEventListener("keydown", (event) => {
         if (["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"].includes(event.key)) {
           event.preventDefault();
+          settleOrientation();
         }
         if (event.key === "ArrowRight" || event.key === "ArrowDown") {
           state.basePhase += 1;
@@ -386,9 +433,7 @@
         }
       });
 
-      window.addEventListener("resize", () => {
-        state.targetOrientation = window.innerWidth < 680 ? 1 : 0;
-      });
+      window.addEventListener("resize", settleOrientation);
 
       let previousTime = performance.now();
 
@@ -400,6 +445,10 @@
         if (!state.active && time - state.lastInput > 4200) {
           const idle = time - state.lastInput - 4200;
           state.targetPhase = state.basePhase + Math.sin(idle * 0.00034) * 1.9;
+          // Upstream idle twist between horizontal and vertical, phased to start
+          // from this width's layout.
+          const twist = (Math.sin(idle * 0.00019 - Math.PI / 2) + 1) / 2;
+          state.targetOrientation = defaultOrientation() > 0.5 ? 1 - twist : twist;
         }
 
         state.phase += (state.targetPhase - state.phase) * ease;
@@ -407,7 +456,7 @@
         state.tiltX += ((state.active ? state.pointerX : 0) - state.tiltX) * ease * 0.72;
         state.tiltY += ((state.active ? state.pointerY : 0) - state.tiltY) * ease * 0.72;
 
-        const horizontalSpacing = Math.min(150, Math.max(102, window.innerWidth * 0.096));
+        const horizontalSpacing = Math.min(185, Math.max(122, window.innerWidth * 0.118));
         const verticalSpacing = Math.min(136, Math.max(99, window.innerHeight * 0.148));
         const activeIndex = nearestIndex();
 
