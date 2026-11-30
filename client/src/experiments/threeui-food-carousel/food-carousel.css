@@ -1,15 +1,23 @@
-/* [canteen experiment] Gives the carousel's frame a height inside the menu section.
-   The heights mirror the source's own .stage min-heights (440px, 520px under 680px). */
+/* Frame for the carousel inside the menu section. No backdrop: the cards sit on the page.
+   Edges fade out so cards drifting past the frame don't get a hard cut. */
 .threeui-food-carousel {
   position: relative;
   width: 100%;
-  height: 460px;
-  border-radius: 18px;
-  overflow: hidden;
+  height: 440px;
+}
+
+.threeui-food-carousel iframe {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
 }
 
 @media (max-width: 680px) {
   .threeui-food-carousel {
-    height: 540px;
+    height: 520px;
+  }
+
+  .threeui-food-carousel iframe {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 92%, transparent 100%);
   }
 }

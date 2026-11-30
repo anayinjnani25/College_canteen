@@ -4,6 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties }
 // Two changes from upstream: the wave document is the food-card adaptation in
 // ./sources/food-wave.html, and the filmstrip document (not part of the registered
 // wave bundle) is not vendored, so both variants point at the wave source.
+// [canteen] Also: `headInjection` (data for the document), and a transparent wave
+// background so the cards sit on the page.
 import characterWaveSource from "./sources/food-wave.html?raw";
 
 export type CharacterCarouselVariant = "filmstrip" | "wave";
@@ -18,6 +20,8 @@ export type CharacterCarouselProps = {
   brightness?: number;
   className?: string;
   style?: CSSProperties;
+  /** [canteen] Markup inserted into the document's <head>, e.g. a data script. */
+  headInjection?: string;
 };
 
 export const CHARACTER_CAROUSEL_DEFAULTS = {
@@ -39,7 +43,7 @@ function clamp(value: number, minimum: number, maximum: number) {
   return Math.min(maximum, Math.max(minimum, value));
 }
 
-function buildFocusedDocument(variant: CharacterCarouselVariant) {
+function buildFocusedDocument(variant: CharacterCarouselVariant, headInjection = "") {
   const focusStyles = `<style data-character-carousel-focus>
 :root { --character-carousel-scale: 1; }
 html, body, .stage { width: 100%; height: 100%; margin: 0; overflow: hidden; }
@@ -86,7 +90,7 @@ html, body, .stage { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 
   return focusedSource
     .replace(/<script[^>]+cloudflareinsights\.com[^>]*><\/script>/gi, "")
-    .replace("</head>", `${focusStyles}${controls}</head>`);
+    .replace("</head>", () => `${headInjection}${focusStyles}${controls}</head>`);
 }
 
 export function CharacterCarousel({
@@ -99,6 +103,7 @@ export function CharacterCarousel({
   brightness = CHARACTER_CAROUSEL_DEFAULTS.brightness,
   className = "",
   style,
+  headInjection = "",
 }: CharacterCarouselProps) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [hostVisible, setHostVisible] = useState(true);
@@ -106,7 +111,7 @@ export function CharacterCarousel({
   const safeSpeed = clamp(speed, 0, 2.5);
   const safeScale = clamp(scale, 0.7, 1.3);
   const paused = !hostVisible || !documentVisible || safeSpeed === 0;
-  const source = useMemo(() => buildFocusedDocument(variant), [variant]);
+  const source = useMemo(() => buildFocusedDocument(variant, headInjection), [variant, headInjection]);
 
   const postControls = useCallback(() => {
     iframeRef.current?.contentWindow?.postMessage({
@@ -139,7 +144,7 @@ export function CharacterCarousel({
   return (
     <div
       className={`threeui-background character-carousel character-carousel--${variant}${className ? ` ${className}` : ""}`}
-      style={{ background: isFilmstrip ? "#d8c9ad" : "#121212", pointerEvents: "auto", ...style }}
+      style={{ background: isFilmstrip ? "#d8c9ad" : "transparent", pointerEvents: "auto", ...style }}
     >
       <iframe
         ref={iframeRef}
@@ -154,7 +159,8 @@ export function CharacterCarousel({
           width: "100%",
           height: "100%",
           border: 0,
-          background: isFilmstrip ? "#d8c9ad" : "#121212",
+          background: isFilmstrip ? "#d8c9ad" : "transparent",
+          colorScheme: "light",
           opacity: clamp(opacity, 0.05, 1),
           filter: `hue-rotate(${clamp(hue, -180, 180)}deg) saturate(${clamp(saturation, 0, 2)}) brightness(${clamp(brightness, 0.35, 1.65)})`,
         }}

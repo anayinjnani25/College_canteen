@@ -31,4 +31,4 @@ and does not vendor the filmstrip document. See
   two lines marked `EXPERIMENT: ThreeUI food carousel` in `pages/Home.tsx`.
 - Or just delete the branch.
 
-Mock data only: no backend, API or schema changes. Food photos load from Unsplash.
+No backend, API or schema changes: the carousel reads the same `menu` list as the grid.

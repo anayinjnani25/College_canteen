@@ -1,8 +1,8 @@
 /*
  * [canteen experiment] Excerpt of ThreeUI src/shaders/threeui.css (MIT).
- * The registered stylesheet is shared by every ThreeUI component; only the two
- * rules that apply to CharacterCarousel's host element (.threeui-background) are
- * vendored, so nothing else in the canteen app is restyled.
+ * The registered stylesheet is shared by every ThreeUI component; only the
+ * .threeui-background host rules apply to CharacterCarousel, so only those are
+ * vendored. The host background is transparent here so the cards sit on the page.
  */
 .threeui-background {
   position: relative;
@@ -16,5 +16,5 @@
 .threeui-background {
   position: relative;
   isolation: isolate;
-  background: #030304;
+  background: transparent;
 }
