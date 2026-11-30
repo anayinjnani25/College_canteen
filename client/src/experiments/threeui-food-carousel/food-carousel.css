@@ -1,0 +1,15 @@
+/* [canteen experiment] Gives the carousel's frame a height inside the menu section.
+   The heights mirror the source's own .stage min-heights (440px, 520px under 680px). */
+.threeui-food-carousel {
+  position: relative;
+  width: 100%;
+  height: 460px;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+@media (max-width: 680px) {
+  .threeui-food-carousel {
+    height: 540px;
+  }
+}

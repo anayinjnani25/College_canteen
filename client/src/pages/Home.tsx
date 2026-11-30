@@ -14,6 +14,7 @@ import "./home-glass.css";
 import "./home-polish.css";
 import "./home-motion.css";
 import "./home-liquid.css";
+import { FoodWaveCarousel, THREEUI_FOOD_CAROUSEL } from "@/experiments/threeui-food-carousel/FoodWaveCarousel"; // EXPERIMENT: ThreeUI food carousel
 
 type View = "menu" | "orders" | "profile";
 const viewOrder: View[] = ["menu", "orders", "profile"];
@@ -93,7 +94,7 @@ export default function Home() {
           <div className="menu-tools"><label className="search-box"><Search size={17}/><input ref={searchRef} type="search" aria-label="Search the menu" value={query} onChange={e=>setQuery(e.target.value)} onKeyDown={e=>{if(e.key==="Escape"){setQuery("");e.currentTarget.blur();}}} placeholder="Find your lunch…"/><kbd>/</kbd></label><button className="filter-button" onClick={()=>setCategory(category==="All"?"Popular":"All")} aria-label="Show popular picks" aria-pressed={category==="Popular"}><SlidersHorizontal size={17}/></button></div>
           <nav className="categories" aria-label="Menu categories">{categories.map(c=><button key={c} className={category===c?"category active":"category"} aria-pressed={category===c} onClick={()=>setCategory(c)}>{category===c&&<motion.span layoutId="category-pill" className="category-pill" transition={snap}/>}<span className="category-label">{c==="Popular"&&<Sparkles size={13}/ >}{c}</span></button>)}</nav>
           <section className="menu-section"><div className="section-heading"><div><h2>{category === "All" ? "Made for your break" : category === "Popular" ? "Campus favourites" : category}</h2><span>{visible.length} things worth the walk</span></div><button className="text-link" onClick={()=>setCategory("All")}>See all <ArrowRight size={14}/></button></div>
-            {visible.length ? <div className="menu-grid">{visible.map(item=><MenuCard key={item.id} item={item} count={cart.filter(x=>x.itemId===item.id).reduce((s,x)=>s+x.quantity,0)} onClick={el=>{setOrigin(centerOf(el));setSelected(item);setNote("");}} onAdd={()=>add(item)} onQty={delta=>changeQty(item.id,delta)} />)}</div> : <div className="empty-state"><span>🥪</span><strong>Nothing on this plate yet</strong><p>Try another search or category.</p><button onClick={()=>{setQuery("");setCategory("All");}}>Clear filters</button></div>}
+            {THREEUI_FOOD_CAROUSEL && category === "All" && !query ? <FoodWaveCarousel/> /* EXPERIMENT: ThreeUI food carousel */ : visible.length ? <div className="menu-grid">{visible.map(item=><MenuCard key={item.id} item={item} count={cart.filter(x=>x.itemId===item.id).reduce((s,x)=>s+x.quantity,0)} onClick={el=>{setOrigin(centerOf(el));setSelected(item);setNote("");}} onAdd={()=>add(item)} onQty={delta=>changeQty(item.id,delta)} />)}</div> : <div className="empty-state"><span>🥪</span><strong>Nothing on this plate yet</strong><p>Try another search or category.</p><button onClick={()=>{setQuery("");setCategory("All");}}>Clear filters</button></div>}
           </section>
           <section className="lunch-note"><span className="note-stamp"><Leaf size={17}/></span><div><strong>A little good in every bite</strong><p>Freshly made on campus. Veg options are marked on the menu.</p></div><ArrowRight size={16}/></section>
         </>}
